@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luminary — Curated Image Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="gallery-header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-kicker">Curated Visual Archive</span>
+          <h1>Luminary Gallery</h1>
+          <p class="subtitle">
+            Explore photography across nature, architecture, urban life, and minimal forms.
+          </p>
+        </div>
+        <div class="header-meta">
+          <nav class="top-nav" aria-label="Page sections">
+            <a href="#gallerySection" class="top-nav-link">Gallery</a>
+            <a href="#aboutSection" class="top-nav-link">About</a>
+            <a href="#contactSection" class="top-nav-link">Contact</a>
+          </nav>
+          <span class="count-pill" id="galleryCount" aria-live="polite">12 Works</span>
+          <button class="upload-trigger-btn" id="openUploadBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Add Photo
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="controls-top-row">
+          <nav class="category-filters" aria-label="Image categories">
+            <button class="filter-btn active" data-category="all" aria-pressed="true">
+              All <span class="btn-count" data-count="all">12</span>
+            </button>
+            <button class="filter-btn" data-category="favourites" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              Favourites <span class="btn-count" data-count="favourites">0</span>
+            </button>
+            <button class="filter-btn" data-category="nature" aria-pressed="false">
+              Nature <span class="btn-count" data-count="nature">3</span>
+            </button>
+            <button class="filter-btn" data-category="architecture" aria-pressed="false">
+              Architecture <span class="btn-count" data-count="architecture">3</span>
+            </button>
+            <button class="filter-btn" data-category="urban" aria-pressed="false">
+              Urban <span class="btn-count" data-count="urban">3</span>
+            </button>
+            <button class="filter-btn" data-category="minimal" aria-pressed="false">
+              Minimal <span class="btn-count" data-count="minimal">3</span>
+            </button>
+          </nav>
+
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="searchInput" placeholder="Search title, category, or mood..."
+              aria-label="Search images" />
+            <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Clear search" hidden>
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-bottom-row">
+          <div class="visual-filters" role="group" aria-label="Color filter presets">
+            <span class="control-label">Tone</span>
+            <button class="tone-btn active" data-tone="none" aria-pressed="true">Original</button>
+            <button class="tone-btn" data-tone="noir" aria-pressed="false">Noir</button>
+            <button class="tone-btn" data-tone="warm" aria-pressed="false">Warm</button>
+            <button class="tone-btn" data-tone="vivid" aria-pressed="false">Vivid</button>
+          </div>
+          <button type="button" class="restore-btn" id="restoreGalleryBtn" hidden>
+            Restore Deleted Defaults
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="gallerySection">
+      <section class="gallery-grid" id="galleryGrid" aria-label="Image gallery">
+        <!-- Cards rendered dynamically by script.js -->
+      </section>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p id="emptyStateText">No images match your current filter or search.</p>
+      </div>
+    </main>
+
+    <!-- About & Contact Section -->
+    <section class="info-section" id="aboutSection" aria-labelledby="aboutHeading">
+      <div class="info-grid">
+        <article class="about-card">
+          <span class="brand-kicker">About The Archive</span>
+          <h2 id="aboutHeading">Crafted for Visual Storytelling</h2>
+          <p>
+            Luminary is an interactive photography showcase built for exploring curated visuals across
+            nature, architecture, urban life, and minimalist form. Upload your own shots, filter by mood,
+            save your favourites, and share moments effortlessly.
+          </p>
+          <ul class="feature-highlights">
+            <li><strong>Instant Search &amp; Filters:</strong> Find works by title, description, category, or tone.</li>
+            <li><strong>Personal Uploads:</strong> Drag &amp; drop photos directly into your browser archive.</li>
+            <li><strong>Favourites &amp; Sharing:</strong> Bookmark beloved frames or share them in one click.</li>
+          </ul>
+        </article>
+
+        <article class="contact-card" id="contactSection" aria-labelledby="contactHeading">
+          <span class="brand-kicker">Get In Touch</span>
+          <h2 id="contactHeading">Contact &amp; Submissions</h2>
+          <p class="contact-subtitle">
+            Have feedback, collaboration ideas, or want to feature a collection? Send a message below.
+          </p>
+          <form class="contact-form" id="contactForm">
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Your Name</span>
+                <input type="text" id="contactName" placeholder="Alex Rivera" required maxlength="60" />
+              </label>
+              <label class="form-field">
+                <span>Email Address</span>
+                <input type="email" id="contactEmail" placeholder="alex@example.com" required maxlength="80" />
+              </label>
+            </div>
+            <label class="form-field">
+              <span>Message</span>
+              <textarea id="contactMessage" rows="3" placeholder="Tell us about your photography or question..."
+                required maxlength="400"></textarea>
+            </label>
+            <div class="contact-actions">
+              <span class="contact-status" id="contactStatus" aria-live="polite"></span>
+              <button type="submit" class="btn-primary">Send Message</button>
+            </div>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <footer class="gallery-footer">
+      <p>Luminary Gallery &middot; Click any image to open Lightbox &middot; Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to
+        navigate &middot;
+        <kbd>Esc</kbd> to close
+      </p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+
+    <div class="lightbox-content">
+      <div class="lightbox-topbar">
+        <div class="lightbox-counter" id="lightboxCounter">1 / 12</div>
+        <div class="lightbox-actions">
+          <button class="lightbox-action-btn" id="lightboxFavBtn" type="button" aria-label="Toggle favourite"
+            aria-pressed="false" title="Favourite">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </button>
+          <button class="lightbox-action-btn" id="lightboxShareBtn" type="button" aria-label="Share image"
+            title="Share">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+          </button>
+          <button class="lightbox-action-btn danger" id="lightboxDeleteBtn" type="button" aria-label="Delete image"
+            title="Delete">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6M14 11v6" />
+            </svg>
+          </button>
+          <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close lightbox">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <button class="nav-btn prev-btn" id="prevBtn" type="button" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <figure class="lightbox-figure">
+          <div class="lightbox-img-wrap">
+            <img id="lightboxImg" src="" alt="" />
+          </div>
+          <figcaption class="lightbox-caption">
+            <div class="caption-text">
+              <span class="caption-category" id="lightboxCategory">Category</span>
+              <h2 id="lightboxTitle">Title</h2>
+              <p id="lightboxDesc">Description</p>
+            </div>
+          </figcaption>
+        </figure>
+
+        <button class="nav-btn next-btn" id="nextBtn" type="button" aria-label="Next image">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-thumbs" id="lightboxThumbs" aria-label="Image thumbnails">
+        <!-- Thumbnails rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="upload-modal" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle" hidden>
+    <div class="upload-backdrop" id="uploadBackdrop"></div>
+    <div class="upload-dialog">
+      <div class="upload-header">
+        <div>
+          <span class="brand-kicker">Personal Collection</span>
+          <h2 id="uploadModalTitle">Add Photo to Gallery</h2>
+        </div>
+        <button class="lightbox-close" id="closeUploadBtn" type="button" aria-label="Close upload modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form class="upload-form" id="uploadForm">
+        <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Select or drop image files">
+          <input type="file" id="fileInput" accept="image/*" multiple hidden />
+          <div class="drop-zone-prompt" id="dropZonePrompt">
+            <div class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <p class="drop-title">Drag &amp; drop photos here, or <span>browse files</span></p>
+            <p class="drop-hint">Supports JPG, PNG, WebP, GIF (single or multiple)</p>
+          </div>
+          <div class="upload-previews" id="uploadPreviews" hidden></div>
+        </div>
+
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Title <small>(optional for multiple)</small></span>
+            <input type="text" id="photoTitle" placeholder="e.g. Golden Hour Walk" maxlength="60" />
+          </label>
+
+          <label class="form-field">
+            <span>Category</span>
+            <select id="photoCategory">
+              <option value="nature">Nature</option>
+              <option value="architecture">Architecture</option>
+              <option value="urban">Urban</option>
+              <option value="minimal">Minimal</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span>Description <small>(optional)</small></span>
+          <textarea id="photoDesc" rows="2" placeholder="Add a short story or camera note..."
+            maxlength="180"></textarea>
+        </label>
+
+        <p class="upload-error" id="uploadError" role="alert" hidden></p>
+
+        <div class="upload-actions">
+          <button class="btn-secondary" id="cancelUploadBtn" type="button">Cancel</button>
+          <button class="btn-primary" id="submitUploadBtn" type="submit" disabled>Add to Gallery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
